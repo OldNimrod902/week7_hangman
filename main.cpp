@@ -66,7 +66,6 @@ void playRandom() {
             cout << "Enter your guess for the word.\033[31m If not right, it will count as \033[31;4mtwo wrong guesses\033[0m: ";
             cin >> guessWord;
             if(strcmp(guessWord, selectedWord) == 0) {
-                strcpy(message, "You are right!");
                 endedWithVictory = true;
                 break;
             }
@@ -148,11 +147,13 @@ void playWithFriend() {
     cout << "\033[31m|\033[0m The entered phrase must be a single word" << endl;
     cout << "\033[31m|\033[0m it must contain only the 26 base letters of the latin alphabet" << endl;
     cout << "\033[31m|\033[0m with all letters being lowercase." << endl;
+    cout << "\033[31m|\033[0m And make sure the \033[35m[GUESSER]\033[0m isn\'t looking!." << endl;
     cout << "Enter the word: "; cin >> chosenWord;
     int length = strlen(chosenWord);
 
     while(wrongGuesses < 6) {
         clearConsole();
+        cout << "\033[35m[GUESSER]\033[0m" << endl << endl;
         printHangman(wrongGuesses);
         if(correctGuesses == length) {
             endedWithVictory = true;
@@ -183,7 +184,6 @@ void playWithFriend() {
             cout << "Enter your guess for the word.\033[31m If not right, it will count as \033[31;4mtwo wrong guesses\033[0m: ";
             cin >> guessWord;
             if(strcmp(guessWord, chosenWord) == 0) {
-                strcpy(message, "You are right!");
                 endedWithVictory = true;
                 break;
             }
@@ -233,7 +233,7 @@ void loadWords() {
 }
 
 void mainPage() {
-    int option;
+    char option;
     cout << "\033[1;34m+--------------------------------------+" << endl;
     cout << "| MAIN PAGE                            |" << endl;
     cout << "+--------------------------------------+\033[0m" << endl << endl;
@@ -245,15 +245,17 @@ void mainPage() {
     cout << "Enter your option: ";
     cin >> option;
 
+    cin.ignore(100, '\n');
+
     clearConsole();
 
-    if(option==1) {
+    if(option=='1') {
         playRandom();
     }
-    else if(option==2) {
+    else if(option=='2') {
         playWithFriend();
     }
-    else if(option==0) {
+    else if(option=='0') {
         stillPlaying = false;
     }
     else {
