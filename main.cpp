@@ -14,7 +14,7 @@ void printHangman(int wrongGuesses) {
     cout << "   "; if(wrongGuesses >= 3) cout << "/"; else cout << " "; if(wrongGuesses >= 2) cout << "|"; else cout << " "; if(wrongGuesses >= 4) cout << "\\"; else cout << " "; cout << "   |" << endl;
     cout << "   "; if(wrongGuesses >=5) cout << "/ "; else cout << "  "; if(wrongGuesses >= 6) cout << "\\"; else cout << " "; cout << "   |" << endl;
     cout << "         |" << endl;
-    cout << "======================================" << endl;
+    cout << "=====================" << endl;
 }
 
 void clearConsole() {
@@ -23,6 +23,7 @@ void clearConsole() {
 
 void playRandom() {
     bool guessedLetters[26] = {};
+    bool endedWithVictory = false;
     int wrongGuesses = 0;
     char selectedWord[100];
     int index = rand() % wordCount;
@@ -30,9 +31,16 @@ void playRandom() {
     int length = strlen(selectedWord);
     char guess;
     char guessWord[100];
+    char message[200] = {};
+    int correctGuesses = 0;
 
     while(wrongGuesses < 6) {
+        clearConsole();
         printHangman(wrongGuesses);
+        if(correctGuesses == length) {
+            endedWithVictory = true;
+            break;
+        }
         for(int i=0; i<length; i++) {
             if(guessedLetters[selectedWord[i] - 'a']) {
                 cout << selectedWord[i] << " ";
@@ -50,33 +58,51 @@ void playRandom() {
             }
             cout << endl << endl;
         }
+        cout << message << endl;
         cout << "Enter a character to guess. If you'd like to guess the word, enter [0] first. Do not enter more than one character: ";
         cin >> guess;
         if(guess == '0') {
             cout << "Enter your guess for the word. If not right, it will count as two wrong guesses: ";
             cin >> guessWord;
             if(strcmp(guessWord, selectedWord) == 0) {
-                cout << "You are right! The word was, in fact " << selectedWord << "!" << endl;
+                strcpy(message, "You are right!");
+                endedWithVictory = true;
                 break;
             }
             else {
-                cout << "You are wrong!" << endl;
+                strcpy(message, "You are wrong!");
                 wrongGuesses += 2;
             }
         }
         else {
+            guess = tolower(guess);
             if(guessedLetters[guess - 'a']) {
-                cout << "You already guessed that." << endl;
+                strcpy(message, "You already guessed that.");
             }
             else {
                 guessedLetters[guess - 'a'] = true;
                 if(strchr(selectedWord, guess) == NULL) {
                     wrongGuesses++;
                 }
+                else {
+                    correctGuesses++;
+                }
             }
         }
 
     }
+    clearConsole();
+    printHangman(wrongGuesses);
+    if(endedWithVictory) {
+        cout << "You solved the puzzle!" << endl;
+    }
+    else {
+        cout << "You failed!" << endl;
+    }
+    cout << "Press enter to return to main menu.";
+    cin.ignore();
+    cin.get();
+    clearConsole();
 }
 
 
