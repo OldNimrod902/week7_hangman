@@ -59,7 +59,8 @@ void playRandom() {
             cout << endl << endl;
         }
         cout << message << endl;
-        cout << "Enter a character to guess. If you'd like to guess the word, enter [0] first. Do not enter more than one character: ";
+        message[0] = '\0';
+        cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter [0]\nFor a hint, enter [1] (NOTE: It will count as a wrong guess)\nDo not enter more than one character: ";
         cin >> guess;
         if(guess == '0') {
             cout << "Enter your guess for the word. If not right, it will count as two wrong guesses: ";
@@ -73,6 +74,23 @@ void playRandom() {
                 strcpy(message, "You are wrong!");
                 wrongGuesses += 2;
             }
+        }
+        else if(guess == '1') {
+            strcpy(message, "One letter is revealed.");
+            bool failedRandom=false;
+            do {
+                int random = rand() % 26;
+                char randomLetter = 'a' + random;
+                if(guessedLetters[random] || strchr(selectedWord, randomLetter) == NULL) failedRandom=true;
+                else {
+                    guessedLetters[random]=true;
+                    failedRandom=false;
+                    for(int i=0; i<length; i++) {
+                        if(selectedWord[i] == randomLetter) correctGuesses++;
+                    }
+                }
+            } while(failedRandom);
+            wrongGuesses++;
         }
         else {
             guess = tolower(guess);
