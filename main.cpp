@@ -10,7 +10,7 @@ int wordCount;
 void printHangman(int wrongGuesses) {
     cout << "    +----+" << endl;
     cout << "    |    |" << endl;
-    cout << "    "; if(wrongGuesses >= 1) cout << "o"; else cout << " "; cout <<"    |" << endl;
+    cout << "    "; if(wrongGuesses >= 1) cout << "\033[31mo\033[0m"; else cout << " "; cout <<"    |" << endl;
     cout << "   "; if(wrongGuesses >= 3) cout << "/"; else cout << " "; if(wrongGuesses >= 2) cout << "|"; else cout << " "; if(wrongGuesses >= 4) cout << "\\"; else cout << " "; cout << "   |" << endl;
     cout << "   "; if(wrongGuesses >=5) cout << "/ "; else cout << "  "; if(wrongGuesses >= 6) cout << "\\"; else cout << " "; cout << "   |" << endl;
     cout << "         |" << endl;
@@ -43,27 +43,27 @@ void playRandom() {
         }
         for(int i=0; i<length; i++) {
             if(guessedLetters[selectedWord[i] - 'a']) {
-                cout << selectedWord[i] << " ";
+                cout << "\033[4m" << selectedWord[i] << "\033[0m ";
             }
-            else cout << "_ ";
+            else cout << "\033[4m \033[0m ";
         }
         cout << endl << endl;
         if(wrongGuesses != 0) {
-            cout << endl << endl << "Wrong guesses: ";
+            cout << endl << endl << "\033[33;4mWrong guesses: ";
             for(int i=0; i<26; i++) {
                 char letter = 'a' + i;
                 if(guessedLetters[i] && strchr(selectedWord, letter) == NULL) {
                     cout << letter << " "; 
                 }
             }
-            cout << endl << endl;
+            cout << "\033[0m" << endl << endl;
         }
         cout << message << endl;
         message[0] = '\0';
-        cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter [0]\nFor a hint, enter [1] (NOTE: It will count as a wrong guess)\nDo not enter more than one character: ";
+        cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nFor a hint, enter \033[36;1m[1]\033[0m (NOTE: It will count as a wrong guess)\nDo not enter more than one character: ";
         cin >> guess;
         if(guess == '0') {
-            cout << "Enter your guess for the word. If not right, it will count as two wrong guesses: ";
+            cout << "Enter your guess for the word.\033[31m If not right, it will count as \033[31;4mtwo wrong guesses\033[0m: ";
             cin >> guessWord;
             if(strcmp(guessWord, selectedWord) == 0) {
                 strcpy(message, "You are right!");
@@ -122,12 +122,12 @@ void playRandom() {
     clearConsole();
     printHangman(wrongGuesses);
     if(endedWithVictory) {
-        cout << "You solved the puzzle!" << endl;
+        cout << "\033[1;32mYou solved the puzzle!\033[0m" << endl;
     }
     else {
-        cout << "You failed!" << endl;
+        cout << "\033[1;31mYou failed!\033[0m" << endl;
     }
-    cout << "Press enter to return to main menu.";
+    cout << "Press \033[36;1m[ENTER]\033[0m to return to main menu.";
     cin.ignore();
     cin.get();
     clearConsole();
@@ -143,13 +143,13 @@ void loadWords() {
 
 void mainPage() {
     int option;
-    cout << "\033[1;34m+-----------------------+" << endl;
-    cout << "| MAIN PAGE             |" << endl;
-    cout << "+-----------------------+\033[0m" << endl << endl;
+    cout << "\033[1;34m+--------------------------------------+" << endl;
+    cout << "| MAIN PAGE                            |" << endl;
+    cout << "+--------------------------------------+\033[0m" << endl << endl;
     cout << "Select an option below: " << endl;
-    cout << "[1] Play alone" << endl;
+    cout << "\033[36;1m[1]\033[0m Play alone" << endl;
     cout << "=========================" << endl;
-    cout << "[0] Exit" << endl;
+    cout << "\033[36;1m[0]\033[0m Exit" << endl;
     cout << "Enter your option: ";
     cin >> option;
 
@@ -171,15 +171,15 @@ int main() {
     loadWords();
     cout << "    +----+" << endl;
     cout << "    |    |" << endl;
-    cout << "    o    | HANGMAN but C++" << endl;
-    cout << "   /|\\   | By Timoti902 for Terra" << endl;
+    cout << "    \033[31mo\033[0m    | \033[1;36mHANGMAN\033[0m\033[36m but C++\033[0m" << endl;
+    cout << "   /|\\   | \033[32mBy \033[1mTimoti902\033[0m\033[32m for Terra\033[0m" << endl;
     cout << "   / \\   |" << endl;
     cout << "         |" << endl;
-    cout << "======================================" << endl;
+    cout << "========================================" << endl;
     if (wordCount != 0) cout << "Loaded " << wordCount << " words" << endl;
     else {
-        cout << "Failed to load any words. Make sure there is a words.txt file\nin the same folder as the executable, and that it has at least 1 word." << endl;
-        cout << "Press enter to close." << endl;
+        cout << "\033[31;1mFailed to load any words.\033[0m Make sure there is a \033[4mwords.txt\033[0m file\nin \033[4;1mthe same folder as the executable\033[0m, and that it has at least 1 word in it." << endl;
+        cout << "Press \033[36;1m[ENTER]\033[0m to close." << endl;
         stillPlaying = false;
         cin.ignore();
         cin.get();
