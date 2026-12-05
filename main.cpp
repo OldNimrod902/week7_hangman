@@ -75,10 +75,10 @@ void playRandom() {
                 wrongGuesses += 2;
             }
         }
-        
+
         else if(guess == '1') {
             if(wrongGuesses == 5) {
-                strcpy(message, "You cannot get a hint, as you have only one wrong guess left.");
+                strcpy(message, "\033[31mYou cannot get a hint, as you have only one wrong guess left.\033[0m");
             } 
             else {
                 strcpy(message, "One letter is revealed.");
@@ -143,9 +143,9 @@ void loadWords() {
 
 void mainPage() {
     int option;
-    cout << "+-----------------------+" << endl;
+    cout << "\033[1;34m+-----------------------+" << endl;
     cout << "| MAIN PAGE             |" << endl;
-    cout << "+-----------------------+" << endl << endl;
+    cout << "+-----------------------+\033[0m" << endl << endl;
     cout << "Select an option below: " << endl;
     cout << "[1] Play alone" << endl;
     cout << "=========================" << endl;
