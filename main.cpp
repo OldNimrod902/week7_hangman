@@ -18,7 +18,11 @@ void printHangman(int wrongGuesses) {
 }
 
 void clearConsole() {
-    cout << "\033[2J\033[1;1H";
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
 }
 
 void playGame(bool areHintsAllowed, bool randomMode) {
@@ -36,7 +40,7 @@ void playGame(bool areHintsAllowed, bool randomMode) {
         cout << "\033[31m|\033[0m The entered phrase must be a single word" << endl;
         cout << "\033[31m|\033[0m it must contain only the 26 base letters of the latin alphabet" << endl;
         cout << "\033[31m|\033[0m with all letters being lowercase." << endl;
-        cout << "\033[31m|\033[0m And make sure the \033[35m[GUESSER]\033[0m isn\'t looking!." << endl;
+        cout << "\033[31m|\033[0m And make sure the \033[35m[GUESSER]\033[0m isn\'t looking!" << endl;
         cout << "Enter the word: "; cin >> selectedWord;
     }
     int length = strlen(selectedWord);
@@ -76,6 +80,8 @@ void playGame(bool areHintsAllowed, bool randomMode) {
         if(areHintsAllowed) cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nFor a hint, enter \033[36;1m[1]\033[0m (NOTE: It will count as a wrong guess)\nDo not enter more than one character: ";
         else cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nDo not enter more than one character: ";
         cin >> guess;
+        cin.ignore(100, '\n');
+        
         if(guess == '0') {
             cout << "Enter your guess for the word.\033[31m If not right, it will count as \033[31;4mtwo wrong guesses\033[0m: ";
             cin >> guessWord;
