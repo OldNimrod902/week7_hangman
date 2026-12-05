@@ -22,12 +22,60 @@ void clearConsole() {
 }
 
 void playRandom() {
+    bool guessedLetters[26] = {};
     int wrongGuesses = 0;
     char selectedWord[100];
     int index = rand() % wordCount;
     strcpy(selectedWord, wordList[index]);
-    while(wrongGuesses <= 6) {
-        
+    int length = strlen(selectedWord);
+    char guess;
+    char guessWord[100];
+
+    while(wrongGuesses < 6) {
+        printHangman(wrongGuesses);
+        for(int i=0; i<length; i++) {
+            if(guessedLetters[selectedWord[i] - 'a']) {
+                cout << selectedWord[i] << " ";
+            }
+            else cout << "_ ";
+        }
+        cout << endl << endl;
+        if(wrongGuesses != 0) {
+            cout << endl << endl << "Wrong guesses: ";
+            for(int i=0; i<26; i++) {
+                char letter = 'a' + i;
+                if(guessedLetters[i] && strchr(selectedWord, letter) == NULL) {
+                    cout << letter << " "; 
+                }
+            }
+            cout << endl << endl;
+        }
+        cout << "Enter a character to guess. If you'd like to guess the word, enter [0] first. Do not enter more than one character: ";
+        cin >> guess;
+        if(guess == '0') {
+            cout << "Enter your guess for the word. If not right, it will count as two wrong guesses: ";
+            cin >> guessWord;
+            if(strcmp(guessWord, selectedWord) == 0) {
+                cout << "You are right! The word was, in fact " << selectedWord << "!" << endl;
+                break;
+            }
+            else {
+                cout << "You are wrong!" << endl;
+                wrongGuesses += 2;
+            }
+        }
+        else {
+            if(guessedLetters[guess - 'a']) {
+                cout << "You already guessed that." << endl;
+            }
+            else {
+                guessedLetters[guess - 'a'] = true;
+                if(strchr(selectedWord, guess) == NULL) {
+                    wrongGuesses++;
+                }
+            }
+        }
+
     }
 }
 
