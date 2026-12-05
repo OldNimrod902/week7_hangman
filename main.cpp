@@ -85,7 +85,10 @@ void playRandom() {
                     wrongGuesses++;
                 }
                 else {
-                    correctGuesses++;
+                    for(int i=0; i<length; i++) {
+                        if(selectedWord[i] == guess) correctGuesses++;
+                    }
+
                 }
             }
         }
@@ -150,9 +153,15 @@ int main() {
     cout << "======================================" << endl;
     if (wordCount != 0) cout << "Loaded " << wordCount << " words" << endl;
     else {
-    cout << "Failed to load any words. Make sure there is a words.txt file in the same folder as the executable, and it has at least 1 word." << endl;
+        cout << "Failed to load any words. Make sure there is a words.txt file\nin the same folder as the executable, and that it has at least 1 word." << endl;
+        cout << "Press enter to close." << endl;
+        stillPlaying = false;
+        cin.ignore();
+        cin.get();
     } 
+
     cout << endl << endl;
+    
     while(stillPlaying) {
         mainPage();
     }
