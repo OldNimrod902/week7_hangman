@@ -75,23 +75,30 @@ void playRandom() {
                 wrongGuesses += 2;
             }
         }
+        
         else if(guess == '1') {
-            strcpy(message, "One letter is revealed.");
-            bool failedRandom=false;
-            do {
-                int random = rand() % 26;
-                char randomLetter = 'a' + random;
-                if(guessedLetters[random] || strchr(selectedWord, randomLetter) == NULL) failedRandom=true;
-                else {
-                    guessedLetters[random]=true;
-                    failedRandom=false;
-                    for(int i=0; i<length; i++) {
-                        if(selectedWord[i] == randomLetter) correctGuesses++;
+            if(wrongGuesses == 5) {
+                strcpy(message, "You cannot get a hint, as you have only one wrong guess left.");
+            } 
+            else {
+                strcpy(message, "One letter is revealed.");
+                bool failedRandom=false;
+                do {
+                    int random = rand() % 26;
+                    char randomLetter = 'a' + random;
+                    if(guessedLetters[random] || strchr(selectedWord, randomLetter) == NULL) failedRandom=true;
+                    else {
+                        guessedLetters[random]=true;
+                        failedRandom=false;
+                        for(int i=0; i<length; i++) {
+                            if(selectedWord[i] == randomLetter) correctGuesses++;
+                        }
                     }
-                }
-            } while(failedRandom);
-            wrongGuesses++;
+                } while(failedRandom);
+                wrongGuesses++;
+            }
         }
+
         else {
             guess = tolower(guess);
             if(guessedLetters[guess - 'a']) {
