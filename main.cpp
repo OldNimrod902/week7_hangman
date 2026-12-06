@@ -32,26 +32,43 @@ void playWordle() {
     int index = rand() % wordCount;
     strcpy(selectedWord, wordList[index]);
     int length = strlen(selectedWord);
-    char guessWord[100];
     char message[200] = {};
     while(guesses<6) {
         clearConsole();
         cout << "[WORDLE MODE]" << endl;
         cout << "The word is " << length << " letters long." << endl;
         for(int i=0; i<guesses; i++) {
+            int color[100] = {};
+            int remainingLetters[26] = {};
+
             for(int j=0; j<length; j++) {
-                if(guessedWords[i][j]==selectedWord[j]) cout << "\033[30;42m" << guessedWords[i][j] << "\033[0m";
-                else if(strchr(selectedWord, guessedWords[i][j]) != NULL) cout << "\033[30;43m" << guessedWords[i][j] << "\033[0m";
-                else cout << "\033[30;47m" << guessedWords[i][j] << "\033[0m";
+                if(guessedWords[i][j] == selectedWord[j]) color[j] = 2;
+                else remainingLetters[selectedWord[j] - 'a']++;
+            }
+
+            for(int j=0; j<length; j++) {
+                if(color[j] != 2 && remainingLetters[guessedWords[i][j] - 'a'] > 0) {
+                    color[j] = 1;
+                    remainingLetters[guessedWords[i][j] - 'a']--;
+                }
+            }
+
+            for(int j=0; j<length; j++) {
+                if(color[j] == 2) cout << "\033[30;42m";
+                else if(color[j] == 1) cout << "\033[30;43m";
+                else cout << "\033[30;47m";
+                cout << (char)toupper(guessedWords[i][j]) << "\033[0m";
             }
             cout << endl;
         }
+        cout << message;
         cout << "Enter a guess that is " << length << " letters long: ";
         cin >> guessedWords[guesses];
-        guesses++;
+        if(strlen(guessedWords[guesses])==length) guesses++;
+        else strcpy(message, "Invalid word length. ");
 
     }
-
+    clearConsole();
 }
 
 void playGame(bool areHintsAllowed, bool randomMode) {
