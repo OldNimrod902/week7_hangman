@@ -13,7 +13,7 @@ void printHangman(int wrongGuesses) {
     cout << "    "; if(wrongGuesses >= 1) cout << "\033[31mo\033[0m"; else cout << " "; cout <<"    |" << endl;
     cout << "   "; if(wrongGuesses >= 3) cout << "/"; else cout << " "; if(wrongGuesses >= 2) cout << "|"; else cout << " "; if(wrongGuesses >= 4) cout << "\\"; else cout << " "; cout << "   |" << endl;
     cout << "   "; if(wrongGuesses >=5) cout << "/ "; else cout << "  "; if(wrongGuesses >= 6) cout << "\\"; else cout << " "; cout << "   |" << endl;
-    cout << "         |" << endl;
+    cout << "        / \\" << endl;
     cout << "=====================" << endl;
 }
 
@@ -23,6 +23,35 @@ void clearConsole() {
     #else
         system("clear");
     #endif
+}
+
+void playWordle() {
+    int guesses = 0;
+    char guessedWords[6][100];
+    char selectedWord[100];
+    int index = rand() % wordCount;
+    strcpy(selectedWord, wordList[index]);
+    int length = strlen(selectedWord);
+    char guessWord[100];
+    char message[200] = {};
+    while(guesses<6) {
+        clearConsole();
+        cout << "[WORDLE MODE]" << endl;
+        cout << "The word is " << length << " letters long." << endl;
+        for(int i=0; i<guesses; i++) {
+            for(int j=0; j<length; j++) {
+                if(guessedWords[i][j]==selectedWord[j]) cout << "\033[30;42m" << guessedWords[i][j] << "\033[0m";
+                else if(strchr(selectedWord, guessedWords[i][j]) != NULL) cout << "\033[30;43m" << guessedWords[i][j] << "\033[0m";
+                else cout << "\033[30;47m" << guessedWords[i][j] << "\033[0m";
+            }
+            cout << endl;
+        }
+        cout << "Enter a guess that is " << length << " letters long: ";
+        cin >> guessedWords[guesses];
+        guesses++;
+
+    }
+
 }
 
 void playGame(bool areHintsAllowed, bool randomMode) {
@@ -149,10 +178,18 @@ void playGame(bool areHintsAllowed, bool randomMode) {
         cout << "\033[1;31mYou failed!\033[0m" << endl;
         cout << "The word was " << selectedWord << endl;
     }
-    cout << "Press \033[36;1m[ENTER]\033[0m to return to main menu.";
-    cin.ignore();
-    cin.get();
+
+    char option;
+    while(true) {
+        cout << "Would you like to play again? \033[36;1m[Y/N]\033[0m";
+        cin >> option;
+        cin.ignore(100, '\n');
+        option = tolower(option);
+        if(option == 'n' || option == 'y') break;
+        cout << "Please enter either Y or N. ";
+    }
     clearConsole();
+    if(option=='y') playGame(areHintsAllowed, randomMode);
 }
 
 void loadWords() {
@@ -164,14 +201,16 @@ void loadWords() {
 void mainPage() {
     char option;
     cout << "\033[1;34m+--------------------------------------+" << endl;
-    cout << "| MAIN PAGE                            |" << endl;
-    cout << "+--------------------------------------+\033[0m" << endl << endl;
-    cout << "Select an option below: " << endl;
-    cout << "\033[36;1m[1]\033[0m Play alone" << endl;
-    cout << "\033[36;1m[2]\033[0m Play with a friend" << endl;
-    cout << "=========================" << endl;
-    cout << "\033[36;1m[0]\033[0m Exit" << endl;
-    cout << "Enter your option: ";
+    cout << "|              MAIN  PAGE              |" << endl;
+    cout << "+--------------------------------------+\033[0m" << endl;
+    cout << "|     \033[1mSelect an option below:\033[0m          |" << endl;
+    cout << "| \033[36;1m[1]\033[0m Play alone                       |" << endl;
+    cout << "| \033[36;1m[2]\033[0m Play with a friend               |" << endl;
+    cout << "| \033[36;1m[3]\033[0m Wordle mode                      |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cout << "| \033[36;1m[0]\033[0m Exit                             |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cout << "  Enter your option: ";
     cin >> option;
 
     cin.ignore(100, '\n');
@@ -183,6 +222,9 @@ void mainPage() {
     }
     else if(option=='2') {
         playGame(false, false);
+    }
+    else if(option=='3') {
+        playWordle();
     }
     else if(option=='0') {
         stillPlaying = false;
@@ -200,7 +242,7 @@ int main() {
     cout << "    \033[31mo\033[0m    | \033[1;36mHANGMAN\033[0m\033[36m but C++\033[0m" << endl;
     cout << "   /|\\   | \033[32mBy \033[1mTimoti902\033[0m\033[32m for Terra\033[0m" << endl;
     cout << "   / \\   |" << endl;
-    cout << "         |" << endl;
+    cout << "        / \\" << endl;
     cout << "========================================" << endl;
     if (wordCount != 0) cout << "Loaded " << wordCount << " words" << endl;
     else {
