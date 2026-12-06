@@ -31,8 +31,13 @@ void playWordle() {
     int guesses = 0;
     char guessedWords[6][100];
     char selectedWord[100];
-    int index = rand() % wordCount;
-    strcpy(selectedWord, wordList[index]);
+    bool isWordGood=false;
+    while(!isWordGood) {
+        int index = rand() % wordCount;
+        strcpy(selectedWord, wordList[index]);
+        if(fiveLetterWordle && strlen(selectedWord) != 5) isWordGood=false;
+        else isWordGood=true;
+    }
     int length = strlen(selectedWord);
     char message[200] = {};
     bool endedWithVictory=false;
