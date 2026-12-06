@@ -8,6 +8,14 @@ char wordList[1000][100];
 int wordCount;
 bool fiveLetterWordle = false;
 int difficulty = 1;
+bool allowHints = true;
+int hintLimits = 2;
+
+unsigned wonRandomAloneStat = 0;
+unsigned lostRandomAloneStat = 0;
+unsigned wonMultiplayerStat = 0;
+unsigned lostMultiplayerStat = 0;
+unsigned usedHintsStat = 0;
 
 void printHangman(int wrongGuesses) {
     cout << "    +----+" << endl;
@@ -303,6 +311,8 @@ void settings() {
     cout << "| \033[36;1m[1]\033[0m Wordles can only be 5 letters long   ";
     if(fiveLetterWordle) cout << "\033[32m [ON]\033[0m |" << endl; else cout << "\033[31m[OFF]\033[0m |" << endl;
     cout << "| \033[36;1m[2]\033[0m Set difficulty for random mode             |" << endl;
+    cout << "| \033[36;1m[3]\033[0m Allow hints in random mode           ";
+    if(allowHints) cout << "\033[32m [ON]\033[0m |" << endl; else cout << "\033[31m[OFF]\033[0m |" << endl;
     cout << "+------------------------------------------------+" << endl;
     cout << "| \033[36;1m[0]\033[0m Exit                                       |" << endl;
     cout << "| \033[31;1mNOTE:\033[0m Please make sure that you actually have  |" << endl;
@@ -347,10 +357,20 @@ void settings() {
         }
         clearConsole();
     }
+    else if(option=='3') {
+        allowHints=!allowHints;
+        settings();
+    }
     else if(option!='0') {
         cout << "No such option exists." << endl;
         settings();
     }
+}
+
+void statistics() {
+    cout << "\033[1;36m+------------------------------------------------+" << endl;
+    cout << "|                   STATISTICS                   |" << endl;
+    cout << "+------------------------------------------------+\033[0m" << endl;
 }
 
 void mainPage() {
@@ -363,6 +383,7 @@ void mainPage() {
     cout << "| \033[36;1m[2]\033[0m Play with a friend               |" << endl;
     cout << "| \033[36;1m[3]\033[0m Wordle mode                      |" << endl;
     cout << "+--------------------------------------+" << endl;
+    cout << "| \033[36;1m[8]\033[0m Statistics                       |" << endl;
     cout << "| \033[36;1m[9]\033[0m Settings                         |" << endl;
     cout << "+--------------------------------------+" << endl;
     cout << "| \033[36;1m[0]\033[0m Exit                             |" << endl;
@@ -375,7 +396,7 @@ void mainPage() {
     clearConsole();
 
     if(option=='1') {
-        playGame(true, true);
+        playGame(allowHints, true);
     }
     else if(option=='2') {
         playGame(false, false);
