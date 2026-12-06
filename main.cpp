@@ -331,6 +331,7 @@ void settings() {
             clearConsole();
             settings();
         }
+        clearConsole();
     }
     else if(option!='0') {
         cout << "No such option exists." << endl;
