@@ -9,7 +9,6 @@ int wordCount;
 bool fiveLetterWordle = false;
 int difficulty = 1;
 bool allowHints = true;
-int hintLimits = 2;
 
 unsigned wonRandomAloneStat = 0;
 unsigned lostRandomAloneStat = 0;
@@ -156,6 +155,7 @@ void playGame(bool areHintsAllowed, bool randomMode) {
     bool endedWithVictory = false;
     int wrongGuesses = 0;
     char selectedWord[100];
+    int hintLimit=2;
     if(randomMode) {
         bool isWordGood=false;
         while(!isWordGood) {
@@ -210,7 +210,7 @@ void playGame(bool areHintsAllowed, bool randomMode) {
         }
         cout << message << endl;
         message[0] = '\0';
-        if(areHintsAllowed) cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nFor a hint, enter \033[36;1m[1]\033[0m (NOTE: It will count as a wrong guess)\nDo not enter more than one character: ";
+        if(areHintsAllowed) cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nFor a hint, enter \033[36;1m[1]\033[0m (NOTE: It will count as a wrong guess, you have " << hintLimit << " hints left)\nDo not enter more than one character: ";
         else cout << "Enter a letter to guess.\nIf you'd like to guess the word, enter \033[36;1m[0]\033[0m\nDo not enter more than one character: ";
         cin >> guess;
         cin.ignore(100, '\n');
@@ -231,6 +231,9 @@ void playGame(bool areHintsAllowed, bool randomMode) {
         else if(guess == '1' && areHintsAllowed) {
             if(wrongGuesses == 5) {
                 strcpy(message, "\033[31mYou cannot get a hint, as you have only one wrong guess left.\033[0m");
+            }
+            else if(hintLimit == 0) {
+                strcpy(message, "\033[31mYou have used up all of your hint(s).\033[0m");
             } 
             else {
                 strcpy(message, "One letter is revealed.");
@@ -248,6 +251,7 @@ void playGame(bool areHintsAllowed, bool randomMode) {
                     }
                 } while(failedRandom);
                 wrongGuesses++;
+                hintLimit--;
             }
         }
         else if(!isalpha(guess)) {
