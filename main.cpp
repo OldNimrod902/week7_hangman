@@ -6,6 +6,8 @@ bool stillPlaying = true;
 ifstream wordFile("words.txt");
 char wordList[1000][100];
 int wordCount;
+bool fiveLetterWordle = false;
+int difficulty = 1;
 
 void printHangman(int wrongGuesses) {
     cout << "    +----+" << endl;
@@ -282,15 +284,16 @@ void loadWords() {
 
 void settings() {
     char option;
-    cout << "\033[1;36m+--------------------------------------+" << endl;
-    cout << "|               SETTINGS               |" << endl;
-    cout << "+--------------------------------------+\033[0m" << endl;
-    cout << "|     \033[1mSelect an option below:\033[0m          |" << endl;
-    cout << "| \033[36;1m[1]\033[0m Set Wordle mode word length      |" << endl;
-    cout << "| \033[36;1m[2]\033[0m Set difficulty for random mode   |" << endl;
-    cout << "+--------------------------------------+" << endl;
-    cout << "| \033[36;1m[0]\033[0m Exit                             |" << endl;
-    cout << "+--------------------------------------+" << endl;
+    cout << "\033[1;36m+------------------------------------------------+" << endl;
+    cout << "|                    SETTINGS                    |" << endl;
+    cout << "+------------------------------------------------+\033[0m" << endl;
+    cout << "|     \033[1mSelect an option below:\033[0m                    |" << endl;
+    cout << "| \033[36;1m[1]\033[0m Wordles can only be 5 letters long   ";
+    if(fiveLetterWordle) cout << "\033[32m [ON]\033[0m |" << endl; else cout << "\033[31m[OFF]\033[0m |" << endl;
+    cout << "| \033[36;1m[2]\033[0m Set difficulty for random mode             |" << endl;
+    cout << "+------------------------------------------------+" << endl;
+    cout << "| \033[36;1m[0]\033[0m Exit                                       |" << endl;
+    cout << "+------------------------------------------------+" << endl;
     cout << "  Enter your option: ";
     cin >> option;
 
@@ -299,10 +302,35 @@ void settings() {
     clearConsole();
 
     if(option=='1') {
-
+        fiveLetterWordle=!fiveLetterWordle;
+        settings();
     }
     else if(option=='2') {
-        
+        char difficultyOption;
+        cout << "+------------------------------------------------+" << endl;
+        cout << "| DIFFICULTY SETTINGS                    \033[36;1m";
+        if(difficulty==1) cout << "   [ANY]\033[0m|" << endl;
+        else if(difficulty==2) cout << "  [EASY]\033[0m|" << endl;
+        else if(difficulty==3) cout << "[NORMAL]\033[0m|" << endl;
+        else if(difficulty==4) cout << "  [HARD]\033[0m|" << endl;
+        cout << "+------------------------------------------------+\033[0m" << endl;
+        cout << "| Select a difficulty                            |" << endl;
+        cout << "| \033[36;1m[1]\033[0m Words can have any amount of letters       |" << endl;
+        cout << "| \033[36;1m[2]\033[0m Easy (8 or more letters)                   |" << endl;
+        cout << "| \033[36;1m[3]\033[0m Normal (5-7 letters)                       |" << endl;
+        cout << "| \033[36;1m[4]\033[0m Hard (4 or less letters)                   |" << endl;
+        cout << "+------------------------------------------------+" << endl;
+        cout << "  Select difficulty: ";
+        cin >> difficultyOption;
+        if(difficultyOption == '1') difficulty=1;
+        else if(difficultyOption == '2') difficulty=2;
+        else if(difficultyOption == '3') difficulty=3;
+        else if(difficultyOption == '4') difficulty=4;
+        else {
+            cout << "This is not a valid difficulty" << endl;
+            clearConsole();
+            settings();
+        }
     }
     else if(option!='0') {
         cout << "No such option exists." << endl;
