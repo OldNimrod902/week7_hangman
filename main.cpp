@@ -149,8 +149,15 @@ void playGame(bool areHintsAllowed, bool randomMode) {
     int wrongGuesses = 0;
     char selectedWord[100];
     if(randomMode) {
-        int index = rand() % wordCount;
-        strcpy(selectedWord, wordList[index]);
+        bool isWordGood=false;
+        while(!isWordGood) {
+            int index = rand() % wordCount;
+            strcpy(selectedWord, wordList[index]);
+            if(difficulty==1) isWordGood=true;
+            if(difficulty==2 && strlen(selectedWord)>=8) isWordGood=true;
+            if(difficulty==3 && strlen(selectedWord)>=5 && strlen(selectedWord)<=7) isWordGood=true;
+            if(difficulty==4 && strlen(selectedWord)<=4) isWordGood=true;
+        }
     }
     else {
         cout << "\033[35m[CHOOSER]\033[0m" << endl;
@@ -298,6 +305,8 @@ void settings() {
     cout << "| \033[36;1m[2]\033[0m Set difficulty for random mode             |" << endl;
     cout << "+------------------------------------------------+" << endl;
     cout << "| \033[36;1m[0]\033[0m Exit                                       |" << endl;
+    cout << "| \033[31;1mNOTE:\033[0m Please make sure that you actually have  |" << endl;
+    cout << "| words in the file for the filters you select.  |" << endl;
     cout << "+------------------------------------------------+" << endl;
     cout << "  Enter your option: ";
     cin >> option;
