@@ -280,6 +280,36 @@ void loadWords() {
     }
 }
 
+void settings() {
+    char option;
+    cout << "\033[1;36m+--------------------------------------+" << endl;
+    cout << "|               SETTINGS               |" << endl;
+    cout << "+--------------------------------------+\033[0m" << endl;
+    cout << "|     \033[1mSelect an option below:\033[0m          |" << endl;
+    cout << "| \033[36;1m[1]\033[0m Set Wordle mode word length      |" << endl;
+    cout << "| \033[36;1m[2]\033[0m Set difficulty for random mode   |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cout << "| \033[36;1m[0]\033[0m Exit                             |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cout << "  Enter your option: ";
+    cin >> option;
+
+    cin.ignore(100, '\n');
+
+    clearConsole();
+
+    if(option=='1') {
+
+    }
+    else if(option=='2') {
+        
+    }
+    else if(option!='0') {
+        cout << "No such option exists." << endl;
+        settings();
+    }
+}
+
 void mainPage() {
     char option;
     cout << "\033[1;34m+--------------------------------------+" << endl;
@@ -289,6 +319,8 @@ void mainPage() {
     cout << "| \033[36;1m[1]\033[0m Play alone                       |" << endl;
     cout << "| \033[36;1m[2]\033[0m Play with a friend               |" << endl;
     cout << "| \033[36;1m[3]\033[0m Wordle mode                      |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cout << "| \033[36;1m[9]\033[0m Settings                         |" << endl;
     cout << "+--------------------------------------+" << endl;
     cout << "| \033[36;1m[0]\033[0m Exit                             |" << endl;
     cout << "+--------------------------------------+" << endl;
@@ -307,6 +339,9 @@ void mainPage() {
     }
     else if(option=='3') {
         playWordle();
+    }
+    else if(option=='9') {
+        settings();
     }
     else if(option=='0') {
         stillPlaying = false;
