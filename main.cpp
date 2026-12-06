@@ -15,6 +15,10 @@ unsigned lostRandomAloneStat = 0;
 unsigned wonMultiplayerStat = 0;
 unsigned lostMultiplayerStat = 0;
 unsigned usedHintsStat = 0;
+unsigned playedWordle = 0;
+unsigned wonWordle = 0;
+unsigned lostWordle = 0;
+float avgWordleGuesses = 0;
 
 void printHangman(int wrongGuesses) {
     cout << "    +----+" << endl;
@@ -375,6 +379,22 @@ void statistics() {
     cout << "\033[1;36m+------------------------------------------------+" << endl;
     cout << "|                   STATISTICS                   |" << endl;
     cout << "+------------------------------------------------+\033[0m" << endl;
+    cout << "| You played " << wonRandomAloneStat + lostRandomAloneStat << " rounds in the random hangman mode." << endl;
+    cout << "| You won " << wonRandomAloneStat << " rounds out of them, and lost " << lostRandomAloneStat << "." << endl;
+    cout << "| So your win-rate is ";
+    if(wonRandomAloneStat + lostRandomAloneStat != 0) cout << (float)wonRandomAloneStat/(wonRandomAloneStat + lostRandomAloneStat) << "%" << endl; else cout << "0%" << endl;
+    cout << "+" << endl;
+    cout << "| You played " << wonMultiplayerStat + lostMultiplayerStat << " rounds with a friend." << endl; 
+    cout << "| The guesser won " << wonMultiplayerStat << " times and the chooser won " << lostMultiplayerStat << " times." << endl;
+    cout << "+" << endl;
+    cout << "| You played " << playedWordle << " rounds of Wordle." << endl;
+    cout << "| Of which you have won " << wonWordle << " times and lost " << lostWordle << " times." << endl;
+    cout << "| You guessed a word in avg. " << avgWordleGuesses << " guesses and had a success rate of ";
+    if(playedWordle != 0) cout << (float)wonWordle/playedWordle << "%." << endl; else cout << "0%." << endl;
+    cout << endl << "Press \033[36;1m[ENTER]\033[0m to go back to main menu." << endl;
+    cin.ignore();
+    cin.get();
+    clearConsole();
 }
 
 void mainPage() {
@@ -407,6 +427,9 @@ void mainPage() {
     }
     else if(option=='3') {
         playWordle();
+    }
+    else if(option=='8') {
+        statistics();
     }
     else if(option=='9') {
         settings();
