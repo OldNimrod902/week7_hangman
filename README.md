@@ -24,7 +24,7 @@ You can do the following in the game:
 
 You can do it the easy way or the hard way
 
-1st method: download the `hangman.exe` from the release v1.0.0 (ONLY ON WINDOWS)
+1st method: download the zip from the release v1.0.0, extract it, and run `hangman.exe` (ONLY ON WINDOWS)
 
 2nd method: clone the repo, and compile the `main.cpp` file. It should run on any platform, as it doesn't use any platform specific features.
 
