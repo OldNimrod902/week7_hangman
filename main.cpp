@@ -15,10 +15,10 @@ unsigned lostRandomAloneStat = 0;
 unsigned wonMultiplayerStat = 0;
 unsigned lostMultiplayerStat = 0;
 unsigned usedHintsStat = 0;
-unsigned playedWordle = 0;
-unsigned wonWordle = 0;
-unsigned lostWordle = 0;
-float avgWordleGuesses = 0;
+unsigned playedWordleStat = 0;
+unsigned wonWordleStat = 0;
+unsigned lostWordleStat = 0;
+float avgWordleGuessesStat = 0;
 
 void printHangman(int wrongGuesses) {
     cout << "    +----+" << endl;
@@ -135,11 +135,14 @@ void playWordle() {
 
     if(endedWithVictory) {
         cout << "You guessed the word in " << guesses << " guesses!" << endl;
+        avgWordleGuessesStat=(avgWordleGuessesStat*wonWordleStat+guesses)/(wonWordleStat+1);
+        wonWordleStat++;
     }
     else {
         cout << "You failed! The word was " << selectedWord << "." << endl;
+        lostWordleStat++;
     }
-
+    playedWordleStat++;
     char option;
     while(true) {
         cout << "Would you like to play again? \033[36;1m[Y/N]\033[0m: ";
@@ -256,6 +259,7 @@ void playGame(bool areHintsAllowed, bool randomMode) {
                 } while(failedRandom);
                 wrongGuesses++;
                 hintLimit--;
+                usedHintsStat++;
             }
         }
         else if(!isalpha(guess)) {
@@ -285,10 +289,14 @@ void playGame(bool areHintsAllowed, bool randomMode) {
     printHangman(wrongGuesses);
     if(endedWithVictory) {
         cout << "\033[1;32mYou solved the puzzle!\033[0m" << endl;
+        if(randomMode) wonRandomAloneStat++;
+        else wonMultiplayerStat++;
     }
     else {
         cout << "\033[1;31mYou failed!\033[0m" << endl;
         cout << "The word was " << selectedWord << endl;
+        if(randomMode) lostRandomAloneStat++;
+        else lostMultiplayerStat++;
     }
 
     char option;
@@ -359,7 +367,6 @@ void settings() {
         else if(difficultyOption == '3') difficulty=3;
         else if(difficultyOption == '4') difficulty=4;
         else {
-            cout << "This is not a valid difficulty" << endl;
             clearConsole();
             settings();
         }
@@ -382,17 +389,18 @@ void statistics() {
     cout << "| You played " << wonRandomAloneStat + lostRandomAloneStat << " rounds in the random hangman mode." << endl;
     cout << "| You won " << wonRandomAloneStat << " rounds out of them, and lost " << lostRandomAloneStat << "." << endl;
     cout << "| So your win-rate is ";
-    if(wonRandomAloneStat + lostRandomAloneStat != 0) cout << (float)wonRandomAloneStat/(wonRandomAloneStat + lostRandomAloneStat) << "%" << endl; else cout << "0%" << endl;
-    cout << "+" << endl;
+    if(wonRandomAloneStat + lostRandomAloneStat != 0) cout << 100.0f * (float)wonRandomAloneStat/(wonRandomAloneStat + lostRandomAloneStat) << "%." << endl; else cout << "0%." << endl;
+    cout << "| You resorted to using hints " << usedHintsStat <<  " times.";
+    if(usedHintsStat==0) cout << " Keep it that way.";
+    cout << endl << "+" << endl;
     cout << "| You played " << wonMultiplayerStat + lostMultiplayerStat << " rounds with a friend." << endl; 
     cout << "| The guesser won " << wonMultiplayerStat << " times and the chooser won " << lostMultiplayerStat << " times." << endl;
     cout << "+" << endl;
-    cout << "| You played " << playedWordle << " rounds of Wordle." << endl;
-    cout << "| Of which you have won " << wonWordle << " times and lost " << lostWordle << " times." << endl;
-    cout << "| You guessed a word in avg. " << avgWordleGuesses << " guesses and had a success rate of ";
-    if(playedWordle != 0) cout << (float)wonWordle/playedWordle << "%." << endl; else cout << "0%." << endl;
+    cout << "| You played " << playedWordleStat << " rounds of Wordle." << endl;
+    cout << "| Of which you have won " << wonWordleStat << " times and lost " << lostWordleStat << " times." << endl;
+    cout << "| You guessed a word in avg. " << avgWordleGuessesStat << " guesses and had a success rate of ";
+    if(playedWordleStat != 0) cout << 100.0f * (float)wonWordleStat/playedWordleStat << "%." << endl; else cout << "0%." << endl;
     cout << endl << "Press \033[36;1m[ENTER]\033[0m to go back to main menu." << endl;
-    cin.ignore();
     cin.get();
     clearConsole();
 }
@@ -457,7 +465,6 @@ int main() {
         cout << "\033[31;1mFailed to load any words.\033[0m Make sure there is a \033[4mwords.txt\033[0m file\nin \033[4;1mthe same folder as the executable\033[0m, and that it has at least 1 word in it." << endl;
         cout << "Press \033[36;1m[ENTER]\033[0m to close." << endl;
         stillPlaying = false;
-        cin.ignore();
         cin.get();
     } 
 
