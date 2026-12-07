@@ -20,9 +20,9 @@ You can do it the easy way or the hard way
 
 1st method: download the `hangman.exe` from the release v1.0.0 (ONLY ON WINDOWS)
 
-2nd method: copy the git, and compile the `main.cpp` file. It should run on any platform, as it doesn't use any platform specific features.
+2nd method: clone the repo, and compile the `main.cpp` file. It should run on any platform, as it doesn't use any platform specific features.
 
-Also, make sure that there is a `words.txt` file in the same folder as the executable, with words in them.
+Also, make sure that there is a `words.txt` file in the same folder as the executable, with words in them. Please note that because of the ANSI color coding, the app might not work on older Windows terminals.
 
 ## How to actually use it
 
