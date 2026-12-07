@@ -4,6 +4,12 @@ This is a C++ terminal app, in which you can play Hangman and Wordle.
 
 I improved my C++ skills with this project, as i used more complex algorithms this time, and also discovered and used ANSI font styling.
 
+<img width="577" height="606" alt="image" src="https://github.com/user-attachments/assets/b94661c6-fb35-4323-be76-682b3ba8442a" />
+<img width="663" height="361" alt="image" src="https://github.com/user-attachments/assets/763ed603-6503-47eb-87e8-937c72910561" />
+<img width="856" height="321" alt="image" src="https://github.com/user-attachments/assets/b6218fbd-0741-4a47-aca3-c2ddde8d24b4" />
+<img width="1088" height="578" alt="image" src="https://github.com/user-attachments/assets/21ec053b-c38a-44a7-8f79-c28b9e9ed709" />
+
+
 ## Features
 
 You can do the following in the game:
