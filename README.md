@@ -1,0 +1,37 @@
+# Hangman _but C++_
+
+This is a C++ terminal app, in which you can play Hangman and Wordle.
+
+I improved my C++ skills with this project, as i used more complex algorithms this time, and also discovered and used ANSI font styling.
+
+## Features
+
+You can do the following in the game:
+
+- play Hangman with random words
+- play Hangman with a friend
+- play Wordle with random words
+- view stats about your rounds of games
+- edit settings to make the game play your way
+
+## How to run
+
+You can do it the easy way or the hard way
+
+1st method: download the `hangman.exe` from the release v1.0.0 (ONLY ON WINDOWS)
+
+2nd method: copy the git, and compile the `main.cpp` file. It should run on any platform, as it doesn't use any platform specific features.
+
+Also, make sure that there is a `words.txt` file in the same folder as the executable, with words in them.
+
+## How to actually use it
+
+You can navigate the app using keys from your keyboard.
+
+On each screen enter the number of the menu you'd like to select.
+
+__Make sure that there is a `words.txt` file in the same folder as the executable, and it actually has at least one word in it. The app will not work without it.__
+
+You can use the `words.txt` I included in the repo, which only has words for demo porpuses, or write your own. In the file, all words should be lowercase, and separated by a space/new line, like this: `door table phone`
+
+Also, you should enter only lowercase letters everywhere, as capitalised letters/numbers/symbols will most likely break the app.
